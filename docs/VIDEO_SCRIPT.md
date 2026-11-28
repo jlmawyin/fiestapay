@@ -30,11 +30,11 @@ Format: screen recording with the Napster avatar visible, English voice-over and
 
 **Show:** open `https://cumpledemaria.somospanas.com`. Start the guest avatar. It greets the guest by the event name and shows the invitation. For a new meetup, show “Cuota por persona” as a collection among friends and finish on **Confirm attendance**.
 
-**Say (EN):** “The guest arrives at the meetup’s own address. The avatar greets them by the event name. New meetups use a collection among friends, with no online checkout; the last step is simply Confirm attendance. The legacy historical host still shows the PayPal Sandbox demo.”
+**Say (EN):** “The guest arrives at the meetup’s own address. The avatar greets them by the event name. New meetups use a collection among friends, with no online checkout; the last step is simply Confirm attendance. The old FiestaPay address now redirects to somospanas.com.”
 
 ## 2:25–2:50 — Wow: a photo avatar
 
-**Show:** legacy organizer panel, upload a photo with consent, enter the first name, show the generating state, then the guest page received by that face. If it is still generating, show the general avatar continuing to work.
+**Show:** organizer panel, upload a photo with consent, enter the first name, show the generating state, then the guest page received by that face. If it is still generating, show the general avatar continuing to work.
 
 **Say (EN):** “An organizer can add their own photo with consent. When the Napster companion is ready, the photo avatar receives the guests. The photo is deleted from our database after generation.”
 

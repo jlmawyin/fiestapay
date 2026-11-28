@@ -8,7 +8,6 @@ flowchart LR
   CF --> Nginx[Nginx virtual host]
   Nginx --> API[Fastify API]
   API --> DB[(PostgreSQL)]
-  API --> PayPal[Legacy PayPal sandbox only]
   API --> Napster[Napster Omniagent]
   Browser -->|short-lived token| Napster
 ```
@@ -39,12 +38,12 @@ Sessions use an opaque HttpOnly cookie; only its hash is stored. Organizer acces
 
 Each meetup gets a unique `events.subdomain`, generated from the title or requested as `preferredSubdomain`, with numeric suffixes inside the creation transaction and a UNIQUE retry. `events.avatar_id` stores the catalog avatar chosen by the organizer. The guest session priority is: ready organizer photo, event avatar, default.
 
-Money is integer USD cents calculated on the server. RSVP, the payment ledger and organizer confirmation are separate concepts. Event-row locks serialize capacity changes. PayPal request IDs and unique ledger entries provide retry convergence. The legacy host keeps PayPal Sandbox for historical events; new root meetups use provider `none`, where the share is a collection among friends and there is no quote, order or capture. Attendance still works.
+Money is integer USD cents calculated on the server. RSVP, the payment ledger and organizer confirmation are separate concepts. Event-row locks serialize capacity changes. PayPal request IDs and unique ledger entries provide retry convergence. Historical base-project events keep their PayPal Sandbox records, but the old FiestaPay host now redirects to **somospanas.com** and there is no checkout in the product; new root meetups use provider `none`, where the share is a collection among friends and there is no quote, order or capture. Attendance still works.
 
 ## Avatar catalog and photo
 
 `contenido/avatares.json` holds 26 avatars with `displayName`, tags, voice and one ES/EN agent pair each. `setup.mjs --catalog` copies the base agent configuration and creates the 50 catalog agents. The default avatar uses the base `NAPSTER_AGENT_ID_ES` / `NAPSTER_AGENT_ID_EN`. An optional `suggest_avatars {tag}` tool highlights catalog matches; the person chooses.
 
-The legacy organizer can attach a photo avatar. The browser sends a base64 JPEG/PNG with `consent:true`; the API validates magic bytes and size, stores the image temporarily in `event_avatars`, and exposes it at `/media/avatar/{random-token}` for Napster to fetch. Napster creates a v1 companion; the API polls its status at most every 10 seconds, then copies the base agent configuration into two event agents and clears the image bytes. The photo avatar wins over the catalog choice for guests. A delete removes both agents and the row. The current envelope is 2 base agents + 50 catalog agents + 30 photo agents = 82 of 100.
+The organizer can attach a photo avatar. The browser sends a base64 JPEG/PNG with `consent:true`; the API validates magic bytes and size, stores the image temporarily in `event_avatars`, and exposes it at `/media/avatar/{random-token}` for Napster to fetch. Napster creates a v1 companion; the API polls its status at most every 10 seconds, then copies the base agent configuration into two event agents and clears the image bytes. The photo avatar wins over the catalog choice for guests. A delete removes both agents and the row. The current envelope is 2 base agents + 50 catalog agents + 30 photo agents = 82 of 100.
 
 Microphone use requires explicit consent and a click. The server keeps no microphone audio. Event and guest data follow the access rules in `apps/api/src/domain/access.ts`; the avatar session applies the same gate as the event page.
