@@ -50,7 +50,7 @@ See [docs/NAPSTER.md](docs/NAPSTER.md) for every endpoint and file.
 ## Payments
 
 - New meetups created from the root use provider `none`: the share is a **collection among friends**, there is no online checkout, and the guest finishes with **Confirm attendance**.
-- The legacy FiestaPay host keeps **PayPal Sandbox** for historical events and the payment demos. No real money moves.
+- Historical base-project events keep their **PayPal Sandbox** records, but **fiestapay.somospanas.com** now redirects to **somospanas.com** and the product has no checkout or payment demo. No real money moves.
 - Attendance and payment are separate states. The avatar never charges, refunds or confirms a payment.
 
 ## Run it locally
@@ -79,7 +79,7 @@ This validates `contenido/`, runs the Somos Panas map tests and then `npm run ch
 
 ## Relationship to FiestaPay
 
-FiestaPay was the base project: fixed-share events, PayPal Sandbox, guests, RSVP and the legacy demo. **The entire Napster layer and the multi-tenant Somos Panas site — root portal, group spaces, meetup subdomains, site administration, the 26-avatar catalog, avatar sessions, tools, FAQ and knowledge — are new work built during Napster API Ignite.** The legacy FiestaPay host remains as the judges’ demo for the PayPal Sandbox flow.
+FiestaPay was the base project: fixed-share events, PayPal Sandbox, guests, RSVP and the legacy demo. **The entire Napster layer and the multi-tenant Somos Panas site — root portal, group spaces, meetup subdomains, site administration, the 26-avatar catalog, avatar sessions, tools, FAQ and knowledge — are new work built during Napster API Ignite.** **fiestapay.somospanas.com** now redirects to **somospanas.com**, and the judges’ tour stays on Somos Panas; there is no PayPal Sandbox demo.
 
 ## Documents
 

@@ -24,7 +24,7 @@ You need a browser with a microphone for the avatar. If the microphone is unavai
 1. Open a meetup address such as `https://cumpledemaria.somospanas.com`. The root of that subdomain is the invitation.
 2. Start the avatar. It greets the guest by the event name (and the site name) because the server passes `eventTitle` and `siteName` in `externalClientProfile`.
 3. For a **new meetup**, the share is a collection among friends: there is no online checkout. Ask *“What do I have to pay?”*; the avatar explains the share and the guest finishes with **Confirm attendance**.
-4. For a **legacy historical event**, you can still show **Try a PayPal payment**, join as **Demo Guest**, review the server quote and approve it in **PayPal Sandbox**. The shared sandbox buyer is revealed only by the **Show test account** button. No real money moves.
+4. Historical base-project events keep their **PayPal Sandbox** records only; there is no checkout or PayPal demo in the product, and **fiestapay.somospanas.com** now redirects to **https://somospanas.com**. No real money moves.
 5. If the meetup has a selected catalog avatar, that avatar receives the guest; if the organizer has a ready photo avatar, the photo wins.
 
 ## 4. Text mode and limits — 30 seconds
@@ -37,4 +37,4 @@ You need a browser with a microphone for the avatar. If the microphone is unavai
 
 ## Demo data
 
-The legacy **/demo** page creates a fictional demo meeting and a **Demo Guest** invitation. It is safe to reset it. No real cards, emails or judge data are used.
+The old **/demo** page now redirects to **somospanas.com**. To try the product, use the public flow above; no real cards, emails or judge data are used.
