@@ -8,7 +8,7 @@ import { eventPublicUrl } from '../domain/subdomains.js';
 export const ROOT_ORIGIN = 'https://somospanas.com';
 
 /**
- * Destino 301 para una página del host legado.
+ * Destino 302 para una página de fiestapay.somospanas.com sin reunión (NAP-S6).
  * `/e/<slug>` con subdomain salta a la dirección propia; el resto conserva path y query en la raíz.
  */
 export async function legacyRedirectTarget(db: Queryable, url: string): Promise<string> {

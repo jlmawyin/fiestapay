@@ -23,7 +23,8 @@ type TenantLookup = Pick<Pool, 'query'> | Pick<PoolClient, 'query'>;
 export { RESERVED_SITE_SLUGS };
 
 const ROOT_HOSTNAMES = new Set(['somospanas.com', 'www.somospanas.com']);
-const LEGACY_PRODUCTION_HOST = 'fiestapay.somospanas.com';
+/** NAP-S6: la dirección vieja ya no es un sitio; es una dirección de reunión más. */
+export const FIESTAPAY_HOST = 'fiestapay.somospanas.com';
 
 /** NAP-S2: el host de evento admite etiquetas DNS de hasta 40; el alta de sitios sigue en 32. */
 const HOST_LABEL = /^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/;
@@ -88,9 +89,11 @@ export function isHealthProbeExempt(method: string, pathOnly: string): boolean {
 }
 
 /**
- * Clasifica el host en raíz, legado FiestaPay, sitio de grupo o inválido (D-2).
+ * Clasifica el host en raíz, dirección vieja, sitio de grupo o inválido (D-2).
  * Recibe el valor crudo de la cabecera `Host` (puede traer puerto) y el entorno de la app.
  * Devuelve `HostClassification` con `kind`, `hostname` normalizado y `slug` si aplica.
+ * NAP-S6: `fiestapay.somospanas.com` se resuelve como evento en `resolveHost` si existe la
+ * reunión; sin ella mantiene el API histórico y sus páginas redirigen.
  * En desarrollo y pruebas, host ausente o local equivale al legado para no romper el harness;
  * en producción, localhost/127.0.0.1 no son legado (evita abrir el legado a cualquier Host local).
  */
@@ -107,7 +110,9 @@ export function classifyHost(rawHost: string | undefined, options: ClassifyHostO
     return { kind: 'legacy', hostname: normalized };
   }
 
-  if (normalized === LEGACY_PRODUCTION_HOST) {
+  // NAP-S6: sin reunión, el host sigue disponible para el API histórico; resolveHost lo
+  // convierte en `event` cuando alguien eligió `fiestapay` como dirección.
+  if (normalized === FIESTAPAY_HOST) {
     return { kind: 'legacy', hostname: normalized };
   }
 
