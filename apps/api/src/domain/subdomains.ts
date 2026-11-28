@@ -6,6 +6,7 @@
  */
 import { NON_CREATABLE_SITE_SLUGS } from '@fiestapay/shared';
 import { badRequest, conflict } from '../errors.js';
+import { LEGACY_TENANT_SLUG } from '../lib/host.js';
 import type { Queryable } from './read.js';
 
 export const EVENT_SUBDOMAIN_PATTERN = /^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/;
@@ -50,7 +51,8 @@ async function disponible(db: Queryable, candidate: string): Promise<boolean> {
   // NAP-S2: el mismo cerrojo lo toma el alta de sitios para que evento y sitio no se crucen.
   await db.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`subdomain:${candidate}`]);
   const tenant = await db.query<{ ok: number }>('SELECT 1 AS ok FROM tenants WHERE slug = $1 LIMIT 1', [candidate]);
-  if (tenant.rows.length > 0) return false;
+  // NAP-S6: la fila interna del tenant legado no reserva `fiestapay` para reuniones.
+  if (tenant.rows.length > 0 && candidate !== LEGACY_TENANT_SLUG) return false;
   const event = await db.query<{ ok: number }>('SELECT 1 AS ok FROM events WHERE subdomain = $1 LIMIT 1', [
     candidate,
   ]);

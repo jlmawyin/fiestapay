@@ -1,6 +1,6 @@
 # Contabo deployment and recovery
 
-FiestaPay uses `/opt/fiestapay` and Docker Compose project `fiestapay`. Only the dedicated `fiestapay.somospanas.com` virtual host may be changed. Never replace shared proxy defaults, WordPress, Sparring or other applications.
+The deployment uses `/opt/fiestapay` and Docker Compose project `fiestapay`. Its public origin is `somospanas.com`; `fiestapay.somospanas.com` is no longer a site (it is a meetup address when chosen, otherwise its pages redirect to the root). Only the dedicated `fiestapay.somospanas.com` virtual host may be changed. Never replace shared proxy defaults, WordPress, Sparring or other applications.
 
 Private files on the host (mode 0600): `.env` for `POSTGRES_PASSWORD`, `.env.production` for API credentials. Neither belongs in source archives or Git. `deploy/compose.yml` injects the production origin and private database URL. PostgreSQL has no published port; administration uses SSH.
 

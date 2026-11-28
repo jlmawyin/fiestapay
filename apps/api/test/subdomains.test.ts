@@ -78,12 +78,15 @@ describe('subdominios de reunión (NAP-S2)', () => {
   it('salta reservados, sitios y eventos ocupados', async () => {
     const fake = db((sql, params) => {
       if (sql.includes('FROM tenants') && params[0] === 'cumple') return [{ ok: 1 }];
+      if (sql.includes('FROM tenants') && params[0] === 'fiestapay') return [{ ok: 1 }];
       if (sql.includes('FROM events') && params[0] === 'cumple2') return [{ ok: 1 }];
       return [];
     });
     expect(await chooseEventSubdomain(fake, 'www')).toBe('www2');
     expect(await chooseEventSubdomain(fake, 'Cumple')).toBe('cumple3');
     expect(await chooseEventSubdomain(fake, 'otra', 'www')).toBe('www2');
+    // NAP-S6: la fila del tenant legado no bloquea `fiestapay` para una reunión.
+    expect(await chooseEventSubdomain(fake, 'x', 'fiestapay')).toBe('fiestapay');
   });
 });
 
@@ -125,6 +128,25 @@ describe('host-info (NAP-S2)', () => {
       status: 200,
       body: { kind: 'event', slug: 'cumple-slug', subdomain: 'cumple' },
     });
+  });
+
+  it('NAP-S6: si una reunión eligió fiestapay, el host se resuelve como evento', async () => {
+    const dir = await crearWebDir();
+    const app = await appWith(
+      db((sql, params) => {
+        if (sql.includes('FROM events') && params[0] === 'fiestapay') {
+          return [{ slug: 'cumple-slug', title: 'Cumple', description: 'Fiesta', access_code_hash: null }];
+        }
+        return [];
+      }),
+      { SERVE_WEB: '1', WEB_DIST_DIR: dir },
+    );
+    expect(await pedir(app, 'fiestapay.somospanas.com')).toEqual({
+      status: 200,
+      body: { kind: 'event', slug: 'cumple-slug', subdomain: 'fiestapay' },
+    });
+    const page = await app.inject({ method: 'GET', url: '/', headers: { host: 'fiestapay.somospanas.com' } });
+    expect(page.statusCode).toBe(200);
   });
 
   it('un host libre solo expone host-info y sirve la SPA', async () => {
@@ -184,28 +206,50 @@ describe('Open Graph y redirect (NAP-S2)', () => {
     expect(res.body).not.toContain('Secreto');
   });
 
-  it('con la bandera on redirige /e/<slug> a la dirección propia y no toca API ni media', async () => {
+  it('NAP-S6: spa-meta no menciona FiestaPay ni apunta a la dirección vieja', async () => {
+    const dir = await crearWebDir();
+    const app = await appWith(db(), { SERVE_WEB: '1', WEB_DIST_DIR: dir });
+    const page = await app.inject({ method: 'GET', url: '/', headers: { host: 'localhost' } });
+    expect(page.statusCode).toBe(200);
+    expect(page.body).not.toContain('FiestaPay');
+    expect(page.body).not.toContain('fiestapay.somospanas.com');
+    expect(page.body).toContain('og:url');
+    expect(page.body).toContain('https://somospanas.com/');
+  });
+
+  it('NAP-S6: sin reunión, fiestapay redirige 302 páginas y no toca API ni media', async () => {
     const app = await appWith(
       db((sql, params) => {
         if (sql.includes('FROM events') && params[0] === 'cumple-slug') return [{ subdomain: 'cumple' }];
         return [];
       }),
-      { LEGACY_HOST_REDIRECT: 'true' },
+      { NODE_ENV: 'production' },
     );
-    const page = await app.inject({ method: 'GET', url: '/e/cumple-slug?x=1', headers: { host: 'fiestapay.somospanas.com' } });
-    expect(page.statusCode).toBe(301);
-    expect(page.headers.location).toBe('https://cumple.somospanas.com/?x=1');
+    const root = await app.inject({ method: 'GET', url: '/', headers: { host: 'fiestapay.somospanas.com' } });
+    expect(root.statusCode).toBe(302);
+    expect(root.headers.location).toBe('https://somospanas.com/');
 
+    const head = await app.inject({ method: 'HEAD', url: '/e/cumple-slug?x=1', headers: { host: 'fiestapay.somospanas.com' } });
+    expect(head.statusCode).toBe(302);
+    expect(head.headers.location).toBe('https://cumple.somospanas.com/?x=1');
+
+    const health = await app.inject({ method: 'GET', url: '/api/health', headers: { host: 'fiestapay.somospanas.com' } });
+    expect(health.statusCode).toBe(200);
+    expect(health.json()).toEqual({ ok: true });
     const api = await app.inject({ method: 'GET', url: '/api/events', headers: { host: 'fiestapay.somospanas.com' } });
-    expect(api.statusCode).not.toBe(301);
+    expect(api.statusCode).toBe(200);
+
     const media = await app.inject({ method: 'GET', url: '/media/avatar/token', headers: { host: 'fiestapay.somospanas.com' } });
-    expect(media.statusCode).not.toBe(301);
+    expect(media.statusCode).not.toBe(302);
+    expect(media.headers.location).toBeUndefined();
   });
 
-  it('con la bandera off no redirige', async () => {
+  it('NAP-S6: localhost en pruebas sigue siendo el legado interno sin redirección', async () => {
     const dir = await crearWebDir();
-    const app = await appWith(db(), { LEGACY_HOST_REDIRECT: 'false', SERVE_WEB: '1', WEB_DIST_DIR: dir });
-    const page = await app.inject({ method: 'GET', url: '/e/cumple-slug', headers: { host: 'fiestapay.somospanas.com' } });
+    const app = await appWith(db(), { SERVE_WEB: '1', WEB_DIST_DIR: dir });
+    const page = await app.inject({ method: 'GET', url: '/e/cumple-slug', headers: { host: 'localhost' } });
     expect(page.statusCode).toBe(200);
+    const info = await app.inject({ method: 'GET', url: '/api/host-info', headers: { host: 'localhost' } });
+    expect(info.json()).toEqual({ kind: 'legacy' });
   });
 });

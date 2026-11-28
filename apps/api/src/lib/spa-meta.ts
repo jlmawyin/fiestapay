@@ -11,7 +11,7 @@ export interface EventMeta {
 }
 
 const BASE_TITLE = 'Somos Panas';
-const BASE_DESCRIPTION = 'Somos Panas (FiestaPay): un espacio para cada grupo de panas, con una dirección propia por reunión.';
+const BASE_DESCRIPTION = 'Somos Panas: un espacio para cada grupo de panas, con una dirección propia por reunión.';
 
 export function escapeHtml(value: string): string {
   return value
@@ -25,7 +25,8 @@ export function escapeHtml(value: string): string {
 function originOf(host: HostClassification): string {
   if (host.kind === 'event' && host.subdomain) return `https://${host.subdomain}.somospanas.com`;
   if (host.kind === 'root') return 'https://somospanas.com';
-  if (host.kind === 'legacy') return 'https://fiestapay.somospanas.com';
+  // NAP-S6: ninguna URL canónica u OG apunta a la dirección vieja.
+  if (host.kind === 'legacy') return 'https://somospanas.com';
   return `https://${host.hostname}`;
 }
 

@@ -101,6 +101,18 @@ describe('origen por host', () => {
     expect(isOriginAllowedForHost(root, { origin: 'https://somospanas.com' }, legacyAllowed)).toBe(true);
     expect(isOriginAllowedForHost(root, { origin: ORIGIN }, legacyAllowed)).toBe(false);
   });
+
+  it('NAP-S6: un host de evento acepta su propio origen, incluido fiestapay', () => {
+    const event = classifyHost('cumple.somospanas.com', { env: 'production' });
+    const own = { kind: 'event', slug: 'cumple-slug', subdomain: 'cumple', hostname: 'cumple.somospanas.com' } as const;
+    expect(isOriginAllowedForHost(own, { origin: 'https://cumple.somospanas.com' }, [])).toBe(true);
+    expect(isOriginAllowedForHost(own, { origin: 'https://somospanas.com' }, legacyAllowed)).toBe(false);
+    expect(event.kind).toBe('site');
+
+    const fiesta = { kind: 'event', slug: 'cumple-slug', subdomain: 'fiestapay', hostname: 'fiestapay.somospanas.com' } as const;
+    expect(isOriginAllowedForHost(fiesta, { origin: 'https://fiestapay.somospanas.com' }, [])).toBe(true);
+    expect(isOriginAllowedForHost(fiesta, { origin: ORIGIN }, legacyAllowed)).toBe(false);
+  });
 });
 
 describe('hook en buildApp', () => {
