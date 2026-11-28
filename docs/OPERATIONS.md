@@ -1,6 +1,6 @@
 # Contabo deployment and recovery
 
-FiestaPay uses `/opt/fiestapay` and Docker Compose project `fiestapay`. Only the dedicated `fiestapay.somospanas.com` virtual host may be changed. Never replace shared proxy defaults, WordPress, Sparring or other applications.
+The deployment uses `/opt/fiestapay` and Docker Compose project `fiestapay`. Its public origin is `somospanas.com`; `fiestapay.somospanas.com` is no longer a site (it is a meetup address when chosen, otherwise its pages redirect to the root). Only the dedicated `fiestapay.somospanas.com` virtual host may be changed. Never replace shared proxy defaults, WordPress, Sparring or other applications.
 
 Private files on the host (mode 0600): `.env` for `POSTGRES_PASSWORD`, `.env.production` for API credentials. Neither belongs in source archives or Git. `deploy/compose.yml` injects the production origin and private database URL. PostgreSQL has no published port; administration uses SSH.
 
@@ -15,7 +15,7 @@ Private files on the host (mode 0600): `.env` for `POSTGRES_PASSWORD`, `.env.pro
 
 The26October activation of `8918866` rehearsed migration0007 against a temporary restored database first, preserved23legacy events and the USD50 capture, and verified that other containers were unchanged. It also compared private environment values in memory against the built browser assets and API logs, reporting only match counts. See [release/refund evidence](internal/reviews/refund-sandbox-20261026.md) and [current state](internal/ESTADO.md). Those are historical results, not a claim that a later release has passed the same checks.
 
-AssemblyAI uses a direct browser WebSocket; the reverse proxy preserves upgrade headers for application WebSocket routes. `VOICE_ENABLED`, maximum session seconds and daily reserved seconds bound credit consumption. Provider configuration does not prove provider availability.
+Napster avatar sessions use the provider connection created by the server; the reverse proxy preserves upgrade headers for WebSocket text sessions. Provider configuration does not prove provider availability.
 
 ## TLS
 
