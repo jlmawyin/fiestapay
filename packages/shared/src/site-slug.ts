@@ -31,7 +31,6 @@ export const RESERVED_SITE_SLUGS = new Set([
   'staging',
   'test',
   'demo',
-  'fiestapay',
   'ns1',
   'ns2',
   'localhost',

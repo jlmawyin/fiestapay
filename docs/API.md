@@ -1,13 +1,13 @@
 # API contract (Somos Panas)
 
-Fastify serves JSON under `/api`. The root host is `somospanas.com`, group sites use `<slug>.somospanas.com`, every meetup has `https://<subdomain>.somospanas.com`, and the legacy host keeps only its historical API and webhook. Mutations require an allowed browser origin.
+Fastify serves JSON under `/api`. The public origin is `somospanas.com`, group sites use `<slug>.somospanas.com`, and every meetup has `https://<subdomain>.somospanas.com`. `fiestapay.somospanas.com` is no longer a site: it is a meetup address when chosen, and otherwise its pages redirect to the root while its historical API and webhook keep working. Mutations require an allowed browser origin.
 
 ## Host discovery (NAP-S2)
 
 - `GET /api/host-info` on every host returns exactly one of `{kind:'root'}`, `{kind:'legacy'}`, `{kind:'site',slug}`, `{kind:'event',slug,subdomain}`, `{kind:'free',label}` or `{kind:'reserved',label}`.
 - On an event host, `/api` only exposes that event's public/organizer routes, plus `/api/host-info`, `/api/capabilities`, `/api/avatar-session*` and `/api/avatars`. Another event slug returns 404.
 - A free or reserved host serves the SPA and `/api/host-info`; no other API route is exposed.
-- With `LEGACY_HOST_REDIRECT=true`, GET/HEAD pages on the legacy host answer 301 to `https://somospanas.com`; `/e/<slug>` with a subdomain goes to the meetup address. `/api`, `/api/paypal/webhook` and `/media/avatar` are not redirected.
+- Exactly on `fiestapay.somospanas.com`, GET/HEAD pages answer `302` to `https://somospanas.com` unless a meetup already uses the `fiestapay` subdomain, in which case the host resolves as that event. `/e/<slug>` with a subdomain goes to the meetup address. `/api`, `/api/paypal/webhook` and `/media/avatar` are not redirected. There is no environment flag; `localhost` in development/tests remains the internal legacy host without redirect.
 
 ## Accounts and sites
 

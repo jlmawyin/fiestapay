@@ -1042,14 +1042,16 @@ describeDb('API FiestaPay sobre PostgreSQL', () => {
     it('sirve index.html, los assets y las rutas del cliente', async () => {
       const root = await spa.inject({ method: 'GET', url: '/' });
       expect(root.statusCode).toBe(200);
-      expect(root.body).toContain('FiestaPay');
+      expect(root.body).toContain('Somos Panas');
+      expect(root.body).not.toContain('FiestaPay');
 
       const asset = await spa.inject({ method: 'GET', url: '/assets/app.js' });
       expect(asset.statusCode).toBe(200);
 
       const deepLink = await spa.inject({ method: 'GET', url: '/e/comida-abc123' });
       expect(deepLink.statusCode).toBe(200);
-      expect(deepLink.body).toContain('FiestaPay');
+      expect(deepLink.body).toContain('Somos Panas');
+      expect(deepLink.body).not.toContain('FiestaPay');
     });
 
     it('nunca devuelve HTML para rutas /api', async () => {

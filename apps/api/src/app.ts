@@ -9,6 +9,7 @@ import type { EmailAdapter } from './email/types.js';
 import type { Pool } from './db/pool.js';
 import { HttpError } from './errors.js';
 import {
+  FIESTAPAY_HOST,
   isHealthProbeExempt,
   isOriginAllowedForHost,
   isPayPalWebhookHost,
@@ -170,16 +171,19 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     const method = req.method.toUpperCase();
     if (pathOnly === '/api' || pathOnly.startsWith('/api/')) reply.header('Cache-Control', 'no-store');
 
-    // NAP-S2: la dirección vieja deja de usarse para páginas; API, webhook y media siguen vivos.
+    // NAP-S6: la dirección vieja deja de usarse para páginas. Solo aplica al hostname exacto y
+    // nunca cuando una reunión eligió `fiestapay` (entonces es un host de evento normal). El 302
+    // evita que el navegador recuerde el salto si luego alguien elige el nombre. API, webhook y
+    // /media/avatar siguen igual.
     if (
-      config.legacyHostRedirect &&
-      hostClassification.kind === 'legacy' &&
+      hostClassification.hostname === FIESTAPAY_HOST &&
+      hostClassification.kind !== 'event' &&
       (method === 'GET' || method === 'HEAD') &&
       pathOnly !== '/api' &&
       !pathOnly.startsWith('/api/') &&
       !pathOnly.startsWith('/media/avatar/')
     ) {
-      return reply.redirect(await legacyRedirectTarget(pool, req.url), 301);
+      return reply.redirect(await legacyRedirectTarget(pool, req.url), 302);
     }
 
     // D-1: el healthcheck interno usa 127.0.0.1/local sin tratar esos Host como legado en producción.

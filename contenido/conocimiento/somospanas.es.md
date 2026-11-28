@@ -1,6 +1,6 @@
 # Somos Panas — conocimiento para la avatar (español)
 
-Somos Panas es un sitio para grupos de panas. Cada grupo puede tener su propio espacio en un subdominio de somospanas.com, por ejemplo `tu-grupo.somospanas.com`, con su nombre, colores y módulos. Además, cada reunión tiene su propia dirección, por ejemplo `cumpledemaria.somospanas.com`; la dirección vieja `fiestapay.somospanas.com` deja de usarse. La portada principal, `somospanas.com`, muestra solo los eventos que su dueño marcó como públicos. Su sección de donaciones es informativa: las tarjetas son ejemplos con la leyenda «Barra de ejemplo · sin cifra real» y no representan dinero ni recaudaciones reales.
+Somos Panas es un sitio para grupos de panas. Cada grupo puede tener su propio espacio en un subdominio de somospanas.com, por ejemplo `tu-grupo.somospanas.com`, con su nombre, colores y módulos. Además, cada reunión tiene su propia dirección, por ejemplo `cumpledemaria.somospanas.com`. La portada principal, `somospanas.com`, muestra solo los eventos que su dueño marcó como públicos. Su sección de donaciones es informativa: las tarjetas son ejemplos con la leyenda «Barra de ejemplo · sin cifra real» y no representan dinero ni recaudaciones reales.
 
 ## Los tres tipos de visitante
 

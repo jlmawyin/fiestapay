@@ -1,6 +1,6 @@
 # Somos Panas — avatar knowledge (English)
 
-Somos Panas is a site for groups of friends. Each group can have its own space on a somospanas.com subdomain, for example `your-group.somospanas.com`, with its own name, colors, and modules. Each meetup also has its own address, for example `cumpledemaria.somospanas.com`; the old `fiestapay.somospanas.com` address is no longer used. The main homepage, `somospanas.com`, shows only the events its owner marked public. Its donations section is informational: the cards are samples with the note "Sample bar · no real amount" and do not represent real money or fundraisers.
+Somos Panas is a site for groups of friends. Each group can have its own space on a somospanas.com subdomain, for example `your-group.somospanas.com`, with its own name, colors, and modules. Each meetup also has its own address, for example `cumpledemaria.somospanas.com`. The main homepage, `somospanas.com`, shows only the events its owner marked public. Its donations section is informational: the cards are samples with the note "Sample bar · no real amount" and do not represent real money or fundraisers.
 
 ## The three visitor types
 
