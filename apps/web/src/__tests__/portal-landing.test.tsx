@@ -183,6 +183,8 @@ describe('PortalLandingView (NAP-U2)', () => {
     fireEvent.click(within(footer).getByText('Iniciar sesión'));
     expect(onNavigateLogin).toHaveBeenCalledTimes(1);
     expect(within(footer).getByTestId('portal-organize-meeting')).toHaveTextContent('Organizar una reunión');
+    // NAP-U7: el enlace abre /create en el mismo host, nunca en fiestapay.
+    expect(within(footer).getByTestId('portal-organize-meeting')).toHaveAttribute('href', '/create');
   });
 
   it('tiñe el body solo mientras está montada', () => {

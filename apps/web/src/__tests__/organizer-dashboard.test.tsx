@@ -51,7 +51,8 @@ describe('Organizer payment status and human WhatsApp reminders', () => {
   it('renders separate attendance/payment states and only eligible reminders; mounting performs no operation', () => {
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
     const rsvp = vi.spyOn(api, 'rsvp'), create = vi.spyOn(api, 'createOrder'), capture = vi.spyOn(api, 'captureOrder');
-    render(<GuestGrid guests={guests} eventTitle="Fiesta A & Amigos" inviteUrl="https://fiestapay.somospanas.com/e/a" />);
+    // NAP-U7: invitación de un subdominio cualquiera, sin host fiestapay.
+    render(<GuestGrid guests={guests} eventTitle="Fiesta A & Amigos" inviteUrl="https://fiesta-a.somospanas.com/e/a" />);
     expect(screen.getByText('Confirmado, sin pagar')).toBeInTheDocument();
     expect(screen.getByText('Confirmado (pago parcial)')).toBeInTheDocument();
     expect(screen.getByText('Confirmado (pagado)')).toBeInTheDocument();
@@ -63,7 +64,7 @@ describe('Organizer payment status and human WhatsApp reminders', () => {
     expect(messageOf(link)).toContain('José & Demo');
     expect(messageOf(link)).toContain('Fiesta A & Amigos');
     expect(messageOf(link)).toContain('$50,00');
-    expect(messageOf(link)).toContain('https://fiestapay.somospanas.com/e/a');
+    expect(messageOf(link)).toContain('https://fiesta-a.somospanas.com/e/a');
     expect(link).toHaveAttribute('target','_blank');
     expect(link).toHaveAttribute('rel','noopener noreferrer');
     expect(messageOf(screen.getByRole('link', {name:/Inés Demo/}))).toContain('$25,00');
@@ -71,16 +72,16 @@ describe('Organizer payment status and human WhatsApp reminders', () => {
   });
 
   it('updates the server balance and event link, then removes reminders after payment or RSVP change', () => {
-    const {rerender} = render(<GuestGrid guests={guests.slice(0,2)} eventTitle="Fiesta A" inviteUrl="https://fiestapay.somospanas.com/e/a" />);
+    const {rerender} = render(<GuestGrid guests={guests.slice(0,2)} eventTitle="Fiesta A" inviteUrl="https://fiesta-a.somospanas.com/e/a" />);
     const updated = [{...guests[0],dueCents:1333}, {...guests[1],status:'maybe' as const}];
-    rerender(<GuestGrid guests={updated} eventTitle="Fiesta B" inviteUrl="https://fiestapay.somospanas.com/e/b" />);
+    rerender(<GuestGrid guests={updated} eventTitle="Fiesta B" inviteUrl="https://fiesta-b.somospanas.com/e/b" />);
     expect(screen.getAllByRole('link')).toHaveLength(1);
     const text = messageOf(screen.getByRole('link'));
     expect(text).toContain('$13,33'); // Takes the server balance, never recomputes price × people.
     expect(text).toContain('Fiesta B');
     expect(text).toContain('/e/b');
     expect(text).not.toContain('Fiesta A');
-    rerender(<GuestGrid guests={[{...updated[0],paidCents:5000,dueCents:0},updated[1]]} eventTitle="Fiesta B" inviteUrl="https://fiestapay.somospanas.com/e/b" />);
+    rerender(<GuestGrid guests={[{...updated[0],paidCents:5000,dueCents:0},updated[1]]} eventTitle="Fiesta B" inviteUrl="https://fiesta-b.somospanas.com/e/b" />);
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 

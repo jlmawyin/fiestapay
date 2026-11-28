@@ -15,8 +15,8 @@ function isHostInfo(value: unknown): value is HostInfo {
 
 /** Solo los subdominios de Somos Panas necesitan consultar host-info. */
 export function shouldReadHostInfo(hostname = window.location.hostname): boolean {
-  const host = hostname.toLowerCase();
-  return host.endsWith('.somospanas.com') && host !== 'fiestapay.somospanas.com';
+  // NAP-U7: fiestapay se consulta como cualquier subdominio, sin excepción.
+  return hostname.toLowerCase().endsWith('.somospanas.com');
 }
 
 export async function fetchHostInfo(): Promise<HostInfo | null> {

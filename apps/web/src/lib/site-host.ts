@@ -4,7 +4,8 @@
  */
 // NAP-F1b: gramática compartida con la API; no se duplica la regex en la web.
 import { SITE_SLUG_PATTERN as SITE_LABEL } from '@fiestapay/shared';
-const ROOTS = new Set(['somospanas.com', 'www.somospanas.com', 'fiestapay.somospanas.com', 'localhost', '127.0.0.1']);
+// NAP-U7: fiestapay ya no es raíz; es un subdominio libre como cualquier otro.
+const ROOTS = new Set(['somospanas.com', 'www.somospanas.com', 'localhost', '127.0.0.1']);
 
 export interface SiteHostContext {
   isSiteHost: boolean;
