@@ -9,7 +9,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NapsterCompanionApiSdk } from '@touchcastllc/napster-companion-api';
 import { I18nProvider } from '../i18n/I18nContext';
 import { api } from '../api/client';
-import { legacyCreateUrl } from '../lib/app-host';
+// NAP-U7: fiestapay es un subdominio cualquiera; se verifica su clasificación.
+import { readAppHostContext } from '../lib/app-host';
+import { shouldReadHostInfo } from '../api/host-info';
 import { CreateWizard } from '../components/events/CreateWizard';
 import { LandingView } from '../views/LandingView';
 import { OrganizerDashboardView } from '../views/OrganizerDashboardView';
@@ -165,16 +167,26 @@ describe('NapsterAvatar creador en el legado (NAP-F4)', () => {
     expect((withKey.headers as Headers).get('X-Fiesta-Admin-Key')).toBe('clave-panel-1');
   });
 
-  it('legacyCreateUrl apunta al legado en producción y al mismo origen en desarrollo', () => {
-    expect(legacyCreateUrl('somospanas.com')).toBe('https://fiestapay.somospanas.com/create');
-    expect(legacyCreateUrl('www.somospanas.com')).toBe('https://fiestapay.somospanas.com/create');
-    expect(legacyCreateUrl('fiestapay.somospanas.com')).toBe('https://fiestapay.somospanas.com/create');
-    expect(legacyCreateUrl('grupo.somospanas.com')).toBe('https://fiestapay.somospanas.com/create');
-    expect(legacyCreateUrl('localhost')).toBe('/create');
-    expect(legacyCreateUrl('127.0.0.1')).toBe('/create');
+  it('fiestapay se clasifica como un subdominio cualquiera (NAP-U7)', () => {
+    expect(readAppHostContext('fiestapay.somospanas.com')).toEqual({
+      kind: 'site',
+      isSiteHost: true,
+      slug: 'fiestapay',
+    });
+    expect(readAppHostContext('grupo.somospanas.com')).toEqual({
+      kind: 'site',
+      isSiteHost: true,
+      slug: 'grupo',
+    });
+    expect(shouldReadHostInfo('fiestapay.somospanas.com')).toBe(true);
+    expect(shouldReadHostInfo('grupo.somospanas.com')).toBe(true);
+    // Desarrollo y pruebas siguen como hoy.
+    expect(shouldReadHostInfo('localhost')).toBe(false);
+    expect(shouldReadHostInfo('127.0.0.1')).toBe(false);
+    expect(readAppHostContext('somospanas.com').kind).toBe('somospanas-root');
   });
 
-  it('la portada raíz enlaza «Organizar una reunión» al /create legado', async () => {
+  it('la portada raíz enlaza «Organizar una reunión» al /create del mismo host (NAP-U7)', async () => {
     vi.spyOn(api, 'getPortalEvents').mockResolvedValue({ events: [] });
     render(
       <I18nProvider>
@@ -183,7 +195,7 @@ describe('NapsterAvatar creador en el legado (NAP-F4)', () => {
     );
     const link = await screen.findByTestId('portal-organize-meeting');
     expect(link.textContent).toContain('Organizar una reunión');
-    // jsdom corre en localhost: mismo origen en desarrollo.
     expect(link.getAttribute('href')).toBe('/create');
+    expect(link.getAttribute('href')).not.toContain('fiestapay');
   });
 });

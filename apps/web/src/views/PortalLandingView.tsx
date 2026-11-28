@@ -10,7 +10,6 @@ import '../../../../estilos/tokens.css';
 import '../styles/portal-landing.css';
 import portada from '../../../../contenido/portada.json';
 import paginas from '../../../../contenido/paginas.json';
-import { legacyCreateUrl } from '../lib/app-host';
 import { useI18n, useMessages } from '../i18n/I18nContext';
 import { avatarCatalog } from '../i18n/messages/avatar';
 import { api, type PortalListedEvent } from '../api/client';
@@ -248,10 +247,11 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
             <button type="button" className="portal-footer-link" onClick={onNavigateLogin}>
               {pick(portada.hero.enlaceIniciarSesion, lang)}
             </button>
+            {/* NAP-U7: «Organizar una reunión» abre /create en el mismo host. */}
             <a
               className="portal-footer-link"
               data-testid="portal-organize-meeting"
-              href={legacyCreateUrl()}
+              href="/create"
             >
               {avatarTexts.organizeMeeting}
             </a>

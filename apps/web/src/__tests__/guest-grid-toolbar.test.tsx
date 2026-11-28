@@ -87,7 +87,8 @@ const GUESTS: Guest[] = [
   { id: 'removed', name: 'Rosa Demo', status: 'no', companions: 0, paidCents: 0, dueCents: 0, removedAt: '2026-11-01T00:00:00Z' },
 ];
 
-const INVITE = 'https://fiestapay.somospanas.com/e/fiesta-demo';
+// NAP-U7: invitación de un subdominio cualquiera; el CSV usa el prefijo somospanas-.
+const INVITE = 'https://fiesta-demo.somospanas.com/e/fiesta-demo';
 
 function renderGrid(over: Partial<Parameters<typeof GuestGrid>[0]> = {}) {
   return render(
@@ -148,7 +149,7 @@ describe('FP-GEM-D1 organizer grid toolbar', () => {
     fireEvent.click(screen.getByTestId('guest-grid-export'));
     expect(gridState.api.exportDataAsCsv).toHaveBeenCalledTimes(1);
     const params = gridState.api.exportDataAsCsv.mock.calls[0][0];
-    expect(params.fileName).toBe('fiestapay-fiesta-demo-conciliacion.csv');
+    expect(params.fileName).toBe('somospanas-fiesta-demo-conciliacion.csv');
     expect(params.columnKeys).toEqual(['name', 'status', 'companions', 'totalPeople', 'paidCents', 'dueCents']);
     const cell = (colId: string, value: unknown, rowPinned?: 'bottom') =>
       params.processCellCallback({
@@ -209,7 +210,7 @@ describe('FP-GEM-D1 organizer grid toolbar', () => {
     expect(screen.getByText('Export CSV')).toBeInTheDocument();
     fireEvent.click(screen.getByTestId('guest-grid-export'));
     const params = gridState.api.exportDataAsCsv.mock.calls[0][0];
-    expect(params.fileName).toBe('fiestapay-fiesta-demo-reconciliation.csv');
+    expect(params.fileName).toBe('somospanas-fiesta-demo-reconciliation.csv');
     expect(
       params.processCellCallback({ column: { getColId: () => 'status' }, value: 'yes', node: {} }),
     ).toBe('Confirmed');
