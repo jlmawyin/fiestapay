@@ -22,10 +22,11 @@ export function slugFromInviteUrl(inviteUrl: string): string | null {
 }
 
 /**
- * Reconciliation CSV file name, e.g. `fiestapay-asado-conciliacion.csv`
- * in Spanish or `fiestapay-asado-reconciliation.csv` in English.
+ * Reconciliation CSV file name, e.g. `somospanas-asado-conciliacion.csv`
+ * in Spanish or `somospanas-asado-reconciliation.csv` in English.
  */
 export function reconciliationCsvFileName(slug: string, locale: Locale): string {
   const suffix = locale === 'en' ? 'reconciliation' : 'conciliacion';
-  return `fiestapay-${slug}-${suffix}.csv`;
+  // NAP-U7: el CSV exportado lleva el prefijo somospanas-.
+  return `somospanas-${slug}-${suffix}.csv`;
 }

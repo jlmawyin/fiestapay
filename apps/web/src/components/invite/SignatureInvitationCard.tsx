@@ -130,6 +130,7 @@ export const CrestMedallion: React.FC<{
   organizerName?: string;
   locale: Locale;
 }> = ({ style, locale }) => {
+  // NAP-U7: la marca visible de la tarjeta es Somos Panas.
   const ringLabel =
     style === 'reencuentro'
       ? locale === 'en'
@@ -144,8 +145,8 @@ export const CrestMedallion: React.FC<{
             ? 'CLASSIC EDITION · HERITAGE SEAL'
             : 'EDICIÓN CLÁSICA · SELLO CONMEMORATIVO'
           : locale === 'en'
-            ? 'FESTIVE CELEBRATION · FIESTAPAY'
-            : 'CELEBRACIÓN ESPECIAL · FIESTAPAY';
+            ? 'FESTIVE CELEBRATION · SOMOS PANAS'
+            : 'CELEBRACIÓN ESPECIAL · SOMOS PANAS';
   return (
     <div className={`sig-invite__crest sig-invite__crest--${style}`} aria-hidden="true">
       <div className="sig-invite__crest-inner">
